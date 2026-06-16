@@ -59,7 +59,8 @@
         var pathInfo = window.location.pathname;
         
         // بناء رابط فتح التطبيق المخصص (Custom Scheme)
-        var appLink = "bluekey:/" + pathInfo;
+        // إضافة 'app' كـ host لكي يتعرف GoRouter على المسار '/property/123' بشكل صحيح
+        var appLink = "bluekey://app" + pathInfo;
         
         // محاولة الفتح التلقائي للتطبيق
         window.location.href = appLink;

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجموعة الطالباني العقارية - Talabani Group</title>
+    <!-- Open Graph Tags لمشاركة الروابط بشكل جيد في الواتساب وتيليجرام -->
+    <meta property="og:title" content="شاهد هذا العقار في تطبيق مجموعة الطالباني">
+    <meta property="og:description" content="اضغط هنا لفتح التطبيق ورؤية تفاصيل العقار مباشرة">
+    <meta property="og:type" content="website">
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f8f9fa;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 400px;
+        }
+        h1 { color: #008080; } /* لون التركواز/التيلي الخاص بالتطبيق */
+        p { color: #666; margin-bottom: 2rem; }
+        .btn {
+            display: inline-block;
+            background-color: #008080;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn:hover { background-color: #006666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>مجموعة الطالباني العقارية</h1>
+        <p>جاري تحويلك للتطبيق، يرجى الانتظار...</p>
+        <p id="fallback-msg" style="display: none; font-size: 0.9em;">
+            إذا لم يفتح التطبيق تلقائياً، يمكنك الضغط على الزر أدناه<br><br>
+            <a id="manual-btn" href="#" class="btn">فتح في التطبيق</a>
+        </p>
+    </div>
+
+    <script>
+        // الحصول على مسار الرابط المفتوح (مثال: /property/123)
+        var pathInfo = window.location.pathname;
+        
+        // بناء رابط فتح التطبيق المخصص (Custom Scheme)
+        var appLink = "bluekey:/" + pathInfo;
+        
+        // محاولة الفتح التلقائي للتطبيق
+        window.location.href = appLink;
+
+        // تجهيز زر الفتح اليدوي كخطة احتياطية
+        document.getElementById('manual-btn').href = appLink;
+
+        // إظهار رسالة وزر الفتح اليدوي بعد 2.5 ثانية إذا لم يملك المستخدم التطبيق
+        setTimeout(function() {
+            document.getElementById('fallback-msg').style.display = 'block';
+        }, 2500);
+    </script>
+</body>
+</html>
